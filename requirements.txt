@@ -9,4 +9,4 @@ ytmusicapi==1.11.5
 yt_dlp[default]==2026.12.12
 unidecode==1.4.0
 thefuzz==0.22.1
-
+python-socketio==5.19.0
