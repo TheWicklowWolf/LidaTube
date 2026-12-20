@@ -287,7 +287,7 @@ class DataHandler:
         try:
             self.general_logger.warning(f"Attempting import of song via Lidarr API")
             endpoint = f"{self.lidarr_address}/api/v1/manualimport"
-            headers = {"X-Api-Key": self.lidarr_api_key, "Content-Type": "application/json"}
+            headers = {"Authorization": f"Bearer {self.lidarr_api_key}", "Content-Type": "application/json"}
             full_file_path = os.path.join(req_album["album_full_path"], filename)
             data = {
                 "id": song["track_id"],
@@ -318,7 +318,7 @@ class DataHandler:
     def trigger_lidarr_scan(self):
         try:
             endpoint = "/api/v1/rootfolder"
-            headers = {"X-Api-Key": self.lidarr_api_key}
+            headers = {"Authorization": f"Bearer {self.lidarr_api_key}"}
             root_folder_list = []
             response = requests.get(f"{self.lidarr_address}{endpoint}", headers=headers)
             endpoint = "/api/v1/command"
@@ -331,7 +331,7 @@ class DataHandler:
 
             if root_folder_list:
                 data = {"name": "RescanFolders", "folders": root_folder_list}
-                headers = {"X-Api-Key": self.lidarr_api_key, "Content-Type": "application/json"}
+                headers = {"Authorization": f"Bearer {self.lidarr_api_key}", "Content-Type": "application/json"}
                 response = requests.post(f"{self.lidarr_address}{endpoint}", json=data, headers=headers)
                 if response.status_code != 201:
                     self.general_logger.warning(f"Failed to start lidarr library scan")
